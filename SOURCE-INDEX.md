@@ -3,9 +3,9 @@
 **Purpose:** Repository-level locator for the historical Oness.one collection and its use as a research source.  
 **Repository:** https://github.com/shifter888ai/Oness.one  
 **Canonical branch:** `main`  
-**Indexed baseline commit:** `590117d2abd8b214e1c7efeb32580b4cdfa1cc74`  
+**Recursive manifest baseline commit:** `301402933bb35a95fb4791622870dc5e4cc2b170`  
 **Baseline commit date:** 2026-10-13  
-**Index status:** Initial repository-level index; recursive file manifest and content-level indexing remain pending.
+**Index status:** Complete recursive path manifest; initial navigation catalogue; full semantic/content-level review remains in progress.
 
 ## 1. Source identity
 
@@ -42,7 +42,7 @@ The following top-level content areas were identified from the repository's root
 | `BACKLOG.md` | Project backlog |
 | `MASTER-RULES.md` | Preservation and change-control rules |
 
-This is a high-level locator map, not a complete recursive path inventory. Directory contents, individual documents, embedded images, links, authorship, dates, and source provenance have not yet been exhaustively catalogued.
+The complete tracked-path inventory is now recorded in `indexes/README.md` and the five CSV manifests under `indexes/`. Direct navigation from the four language landing pages has also been recorded in `indexes/navigation-catalogue.md`. Semantic review of every page, asset relationships, authorship, dates, and source provenance remains in progress.
 
 ## 4. Preservation and research-use rules
 
@@ -60,11 +60,11 @@ This is a high-level locator map, not a complete recursive path inventory. Direc
 |---|---|---|
 | Repository identity and baseline revision | Registered | Exact repository and commit recorded above |
 | Top-level directory map | Initial | Based on root inventory; not a recursive manifest |
-| Recursive file/path manifest | Pending | Capture path, mode, Git blob SHA, byte size, extension, and language where determinable |
-| Content-level catalogue | Pending | Classify documents by source type, subject, language, author/date where supported |
-| Image/media catalogue | Pending | Preserve parent-page relationships and original paths |
-| Link and external-resource inventory | Pending | Record target, status, capture date, and gaps |
-| Passage/record-level index | Pending | Extract only with exact source path and location references |
+| Recursive file/path manifest | Complete | 10,902 original file blobs; 479 directories; tree response not truncated; five CSV manifests |
+| Navigation/content catalogue | Initial | Four language landing pages and one representative book page inspected; full page-level semantic catalogue pending |
+| Image/media catalogue | Initial | Recursive file manifest includes assets; parent-page relationship extraction remains pending |
+| Link and external-resource inventory | Initial | Direct links from four language landing pages recorded; recursive link crawl and availability checks pending |
+| Passage/record-level index | Pending | Build source-linked extracts by topic and exact source location |
 | Rights/privacy review | Pending | Do not infer permissions from public repository visibility |
 
 ## 6. Relationship to Science of Origin
@@ -73,4 +73,6 @@ Science of Origin's research library may use this repository as an external sour
 
 ## 7. Change history
 
-- 2026-12-03 — Initial repository-level index created. Baseline pinned to `590117d2abd8b214e1c7efeb32580b4cdfa1cc74`. Full recursive and content-level indexing remain open.
+- 2026-12-03 — Initial repository-level index created.
+- 2026-12-03 — Complete recursive Git-tree inventory captured at `301402933bb35a95fb4791622870dc5e4cc2b170`; 10,902 original blobs, 479 directories, 940,031,821 bytes; tree response not truncated.
+- 2026-12-03 — Five path/blob/size manifests and an initial four-language navigation catalogue added. Full semantic and passage-level indexing remains open.
