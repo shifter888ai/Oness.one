@@ -37,7 +37,7 @@
 | FLV | 18 |
 | XML | 14 |
 | MOV | 11 |
-| Other formats | 14 |
+| Other extensions | 24 |
 
 The exact path, Git mode, blob SHA, byte size, and extension for every file are recorded in the five CSV manifests. They are split by collection area to keep each file manageable.
 
