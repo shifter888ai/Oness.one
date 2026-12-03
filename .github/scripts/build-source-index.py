@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+import csv, posixpath, re, subprocess
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+ROOT=Path(__file__).resolve().parents[2]
+OUT=ROOT/"indexes"/"generated"
+LANGS=("english","chinese","japanese","french")
+class X(HTMLParser):
+ def __init__(self):
+  super().__init__(convert_charrefs=True); self.title=[]; self.in_title=False; self.desc=""; self.hs=[]; self.hl=None; self.ht=[]; self.text=[]; self.links=[]; self.media=[]; self.frames=[]; self.a=None; self.script=0; self.style=0
+ def handle_starttag(self,t,attrs):
+  a=dict(attrs)
+  if t=="title": self.in_title=True
+  if t=="script": self.script+=1
+  if t=="style": self.style+=1
+  if t=="meta" and a.get("name","").lower() in ("description","dc.description"): self.desc=a.get("content","")
+  if re.fullmatch(r"h[1-6]",t): self.hl=int(t[1]); self.ht=[]
+  if t=="a": self.a={"href":a.get("href",""),"label":""}
+  if t in ("img","input","source") and a.get("src"): self.media.append((a["src"],a.get("alt",a.get("type","")),t))
+  if t in ("frame","iframe") and a.get("src"): self.frames.append(a["src"])
+ def handle_endtag(self,t):
+  if t=="title": self.in_title=False
+  if t=="script" and self.script: self.script-=1
+  if t=="style" and self.style: self.style-=1
+  if t=="a" and self.a is not None: self.links.append((self.a["href"],self.a["label"].strip())); self.a=None
+  if re.fullmatch(r"h[1-6]",t) and self.hl is not None:
+   v=" ".join(" ".join(self.ht).split())
+   if v: self.hs.append((self.hl,v))
+   self.hl=None; self.ht=[]
+ def handle_data(self,d):
+  s=" ".join(d.split())
+  if not s:return
+  if self.in_title:self.title.append(s)
+  if self.hl is not None:self.ht.append(s)
+  if self.a is not None:self.a["label"]+=" "+s
+  if not self.script and not self.style:self.text.append(s)
+def lang(p):
+ x=p.split("/",1)[0]; return x if x in LANGS else "shared"
+def resolve(src,href):
+ if not href:return ""
+ u=urlsplit(href)
+ if u.scheme or u.netloc or href.startswith(("#","mailto:","javascript:","data:")):return ""
+ raw=unquote(u.path)
+ if not raw:return src
+ return raw.lstrip("/") if raw.startswith("/") else posixpath.normpath(posixpath.join(posixpath.dirname(src),raw))
+def main():
+ OUT.mkdir(parents=True,exist_ok=True); pages=[]; links=[]; media=[]; missing=[]
+ tracked=subprocess.check_output(["git","ls-files","-z"],cwd=ROOT).decode("utf-8","replace").split("\0")
+ for rel in sorted(p for p in tracked if p.lower().endswith((".htm",".html"))):
+  p=ROOT/rel
+  try: raw=p.read_bytes()
+  except OSError:continue
+  x=X()
+  try:x.feed(raw.decode("utf-8","replace"))
+  except Exception:pass
+  sha=subprocess.check_output(["git","hash-object",str(p)],cwd=ROOT,text=True).strip()
+  pages.append([rel,lang(rel),sha,len(raw)," ".join(x.title).strip(),x.desc," | ".join("H%d: %s"%(n,t) for n,t in x.hs[:12])," ".join(x.text)[:500],len(x.links),len(x.media),"; ".join(x.frames)])
+  for href,label in x.links:
+   target=resolve(rel,href); u=urlsplit(href); external=bool(u.scheme or u.netloc); exists=""
+   if target and not target.startswith(".."):
+    exists="yes" if (ROOT/target).exists() else "no"
+    if exists=="no":missing.append([rel,href,label,target])
+   links.append([rel,sha,href,label,"external" if external else ("local" if target else "fragment-or-empty"),target,exists])
+  for src,alt,tag in x.media:
+   target=resolve(rel,src); exists="yes" if target and (ROOT/target).exists() else ("no" if target else "")
+   media.append([rel,sha,src,alt,tag,target,exists])
+ def write(name,header,rows):
+  with (OUT/name).open("w",newline="",encoding="utf-8-sig") as f:
+   w=csv.writer(f);w.writerow(header);w.writerows(rows)
+ write("page-catalogue.csv",["path","language","git_blob_sha","bytes","title","meta_description","headings","text_preview","link_count","media_count","frame_sources"],pages)
+ write("link-inventory.csv",["source_path","source_blob_sha","href","visible_label","link_type","resolved_path","target_exists"],links)
+ write("media-relationships.csv",["source_path","source_blob_sha","src","alt_or_type","element","resolved_path","target_exists"],media)
+ write("missing-local-targets.csv",["source_path","href","visible_label","resolved_path"],missing)
+ summary=["# Generated HTML and Resource Index","","Generated from tracked HTML files. Original source files are read-only inputs.","","- HTML/HTM pages parsed: **%d**"%len(pages),"- Anchor references: **%d**"%len(links),"- Image/media references: **%d**"%len(media),"- Unresolved local link targets: **%d**"%len(missing),"","Outputs: page-catalogue.csv, link-inventory.csv, media-relationships.csv, missing-local-targets.csv.","","Structural extraction only; not semantic validation, factual verification, OCR, rights review or external URL availability.",""]
+ (OUT/"README.md").write_text("\n".join(summary),encoding="utf-8")
+ print("pages=%d links=%d media=%d missing_local=%d"%(len(pages),len(links),len(media),len(missing)))
+if __name__=="__main__":main()
