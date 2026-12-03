@@ -42,6 +42,16 @@ The following top-level content areas were identified from the repository's root
 | `BACKLOG.md` | Project backlog |
 | `MASTER-RULES.md` | Preservation and change-control rules |
 
+
+## Generated structural datasets
+
+- [Generated index overview](indexes/generated/README.md)
+- [Page catalogue](indexes/generated/page-catalogue.csv)
+- [Complete extracted link inventory](indexes/generated/link-inventory.csv)
+- [Parent-page media relationships](indexes/generated/media-relationships.csv)
+- [Unresolved local targets for review](indexes/generated/missing-local-targets.csv)
+- [Category navigation catalogue](indexes/category-catalogue.md)
+
 The complete tracked-path inventory is recorded in `indexes/README.md` and five CSV manifests. Generated structural indexes under `indexes/generated/` cover all 7,261 HTML/HTM pages, 154,837 anchor references, and 14,869 image/media references. A separate missing-local-targets report records 7,359 unresolved local references for review. Navigation catalogues are also maintained. Semantic claim review, external URL availability, OCR, authorship, dates, rights, and provenance review remain separate tasks.
 
 ## 4. Preservation and research-use rules
