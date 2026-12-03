@@ -49,6 +49,11 @@ The exact path, Git mode, blob SHA, byte size, and extension for every file are 
 - [French file manifest](file-manifest-french.csv)
 - [Shared and site file manifest](file-manifest-shared_and_site.csv)
 
+
+## Navigation catalogues
+
+- [Selected English category navigation catalogue](category-catalogue.md)
+
 ## Important boundaries
 
 - The recursive Git tree was not truncated; this is a complete inventory of tracked paths at the stated commit, not of all historical Git objects or the separate original archive.
