@@ -72,7 +72,7 @@ def exists_target(target):
 def main():
  OUT.mkdir(parents=True,exist_ok=True)
  pages=[]; links=[]; media=[]; missing=[]
- tracked=subprocess.check_output(["git","ls-files","-z"],cwd=ROOT).decode("utf-8","replace").split("\\0")
+ tracked=subprocess.check_output(["git","ls-files","-z"],cwd=ROOT).decode("utf-8","replace").split(chr(0))
  for rel in sorted(p for p in tracked if p.lower().endswith((".htm",".html"))):
   p=ROOT/rel
   try: raw=p.read_bytes()
@@ -108,6 +108,6 @@ def main():
   "Declared legacy character encodings are used when available, with fallback decoders for older files.",
   "Unresolved targets may include missing, case-mismatched, encoded, or intentionally external resources and require review.",
   "Structural extraction only; not semantic validation, factual verification, OCR, rights review or external URL availability.",""]
- (OUT/"README.md").write_text("\\n".join(summary),encoding="utf-8")
+ (OUT/"README.md").write_text(chr(10).join(summary),encoding="utf-8")
  print("pages=%d links=%d media=%d missing_local=%d"%(len(pages),len(links),len(media),len(missing)))
 if __name__=="__main__":main()
