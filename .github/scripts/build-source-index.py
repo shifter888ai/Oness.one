@@ -43,7 +43,7 @@ class X(HTMLParser):
 
 def decode_html(raw):
  head=raw[:8192]
- m=re.search(br'<meta[^>]+charset\\s*=\\s*["\\\']?([A-Za-z0-9._-]+)',head,re.I)
+ m=re.search(br'<meta[^>]+charset\s*=\s*["\\\']?([A-Za-z0-9._-]+)',head,re.I)
  declared=m.group(1).decode("ascii","ignore") if m else ""
  for name in (declared,"utf-8","gb18030","big5","shift_jis","cp1252"):
   if not name: continue
