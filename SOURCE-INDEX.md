@@ -61,8 +61,8 @@ The complete tracked-path inventory is now recorded in `indexes/README.md` and t
 | Repository identity and baseline revision | Registered | Exact repository and commit recorded above |
 | Top-level directory map | Initial | Based on root inventory; not a recursive manifest |
 | Recursive file/path manifest | Complete | 10,902 original file blobs; 479 directories; tree response not truncated; five CSV manifests |
-| Navigation/content catalogue | Initial | Four language landing pages and one representative book page inspected; full page-level semantic catalogue pending |
-| Image/media catalogue | Initial | Recursive file manifest includes assets; parent-page relationship extraction remains pending |
+| Navigation/content catalogue | Partial | Four language landing pages, one representative book, and selected English category/frame menus inspected; full page-level semantic catalogue pending |
+| Image/media catalogue | Inventory only | Recursive manifest includes assets; parent-page relationship extraction remains pending |
 | Link and external-resource inventory | Initial | Direct links from four language landing pages recorded; recursive link crawl and availability checks pending |
 | Passage/record-level index | Pending | Build source-linked extracts by topic and exact source location |
 | Rights/privacy review | Pending | Do not infer permissions from public repository visibility |
@@ -75,4 +75,5 @@ Science of Origin's research library may use this repository as an external sour
 
 - 2026-12-03 — Initial repository-level index created.
 - 2026-12-03 — Complete recursive Git-tree inventory captured at `301402933bb35a95fb4791622870dc5e4cc2b170`; 10,902 original blobs, 479 directories, 940,031,821 bytes; tree response not truncated.
-- 2026-12-03 — Five path/blob/size manifests and an initial four-language navigation catalogue added. Full semantic and passage-level indexing remains open.
+- 2026-12-03 — Five path/blob/size manifests and an initial four-language navigation catalogue added.
+- 2026-12-03 — Selected English category menus inspected with frameset-aware navigation; category catalogue mirrored to Science of Origin. Full page-level semantic, media-relationship, and passage-level indexing remains open.
