@@ -5,7 +5,7 @@
 **Canonical branch:** `main`  
 **Recursive manifest baseline commit:** `301402933bb35a95fb4791622870dc5e4cc2b170`  
 **Baseline commit date:** 2026-10-13  
-**Index status:** Complete recursive path manifest; initial navigation catalogue; full semantic/content-level review remains in progress.
+**Index status:** Complete recursive path manifest and structural HTML/link/media extraction; semantic review, source verification, and rights review remain in progress.
 
 ## 1. Source identity
 
@@ -42,7 +42,7 @@ The following top-level content areas were identified from the repository's root
 | `BACKLOG.md` | Project backlog |
 | `MASTER-RULES.md` | Preservation and change-control rules |
 
-The complete tracked-path inventory is now recorded in `indexes/README.md` and the five CSV manifests under `indexes/`. Direct navigation from the four language landing pages has also been recorded in `indexes/navigation-catalogue.md`. Semantic review of every page, asset relationships, authorship, dates, and source provenance remains in progress.
+The complete tracked-path inventory is recorded in `indexes/README.md` and five CSV manifests. Generated structural indexes under `indexes/generated/` cover all 7,261 HTML/HTM pages, 154,837 anchor references, and 14,869 image/media references. A separate missing-local-targets report records 7,359 unresolved local references for review. Navigation catalogues are also maintained. Semantic claim review, external URL availability, OCR, authorship, dates, rights, and provenance review remain separate tasks.
 
 ## 4. Preservation and research-use rules
 
@@ -61,9 +61,12 @@ The complete tracked-path inventory is now recorded in `indexes/README.md` and t
 | Repository identity and baseline revision | Registered | Exact repository and commit recorded above |
 | Top-level directory map | Initial | Based on root inventory; not a recursive manifest |
 | Recursive file/path manifest | Complete | 10,902 original file blobs; 479 directories; tree response not truncated; five CSV manifests |
-| Navigation/content catalogue | Partial | Four language landing pages, one representative book, and selected English category/frame menus inspected; full page-level semantic catalogue pending |
-| Image/media catalogue | Inventory only | Recursive manifest includes assets; parent-page relationship extraction remains pending |
-| Link and external-resource inventory | Initial | Direct links from four language landing pages recorded; recursive link crawl and availability checks pending |
+| Structural HTML/page catalogue | Complete | All 7,261 HTML/HTM pages; title, detected encoding, headings, text preview, blob SHA, and link/media counts recorded |
+| Link inventory | Complete extraction | 154,837 anchor references extracted; 7,359 local targets unresolved and require classification |
+| Media relationships | Complete extraction | 14,869 image/media references mapped to parent pages; binary assets not OCR/vision-reviewed |
+| Navigation/content catalogue | Partial | Four language landing pages and selected English category/frame menus inspected; semantic content review remains open |
+| Image/media catalogue | Structural mapping complete | Media references mapped to source HTML; binary content and visual meaning not reviewed |
+| Link and external-resource inventory | Structural extraction complete | All parsed anchors classified as local/external; external URL availability not checked; unresolved local references listed |
 | Passage/record-level index | Pending | Build source-linked extracts by topic and exact source location |
 | Rights/privacy review | Pending | Do not infer permissions from public repository visibility |
 
@@ -76,4 +79,5 @@ Science of Origin's research library may use this repository as an external sour
 - 2026-12-03 — Initial repository-level index created.
 - 2026-12-03 — Complete recursive Git-tree inventory captured at `301402933bb35a95fb4791622870dc5e4cc2b170`; 10,902 original blobs, 479 directories, 940,031,821 bytes; tree response not truncated.
 - 2026-12-03 — Five path/blob/size manifests and an initial four-language navigation catalogue added.
-- 2026-12-03 — Selected English category menus inspected with frameset-aware navigation; category catalogue mirrored to Science of Origin. Full page-level semantic, media-relationship, and passage-level indexing remains open.
+- 2026-12-03 — Selected English category menus inspected with frameset-aware navigation; category catalogue mirrored to Science of Origin.
+- 2026-12-03 — Automated structural extraction completed for all 7,261 HTML/HTM pages: 154,837 anchor references and 14,869 image/media references; unresolved local targets separately listed. Full semantic and passage-level research, external URL checks, OCR, and rights review remain open.
