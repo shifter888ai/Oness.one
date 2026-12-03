@@ -37,5 +37,6 @@ jobs:
             echo "No index changes."
           else
             git commit -m "Generate complete structural source indexes"
+            git pull --rebase origin main
             git push
           fi
