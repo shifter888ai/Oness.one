@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-import csv, posixpath, re, subprocess
+import codecs, csv, posixpath, re, subprocess
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -53,14 +53,14 @@ def main():
   try: raw=p.read_bytes()
   except OSError:continue
   x=X()
-  try:x.feed(raw.decode("utf-8","replace"))
+  try:x.feed(decode_html(raw)[0])
   except Exception:pass
   sha=subprocess.check_output(["git","hash-object",str(p)],cwd=ROOT,text=True).strip()
-  pages.append([rel,lang(rel),sha,len(raw)," ".join(x.title).strip(),x.desc," | ".join("H%d: %s"%(n,t) for n,t in x.hs[:12])," ".join(x.text)[:500],len(x.links),len(x.media),"; ".join(x.frames)])
+  decoded,encoding=decode_html(raw)\n  x=X()\n  try:x.feed(decoded)\n  except Exception:pass\n  pages.append([rel,lang(rel),encoding,sha,len(raw)," ".join(x.title).strip(),x.desc," | ".join("H%d: %s"%(n,t) for n,t in x.hs[:12])," ".join(x.text)[:500],len(x.links),len(x.media),"; ".join(x.frames)])
   for href,label in x.links:
    target=resolve(rel,href); u=urlsplit(href); external=bool(u.scheme or u.netloc); exists=""
    if target and not target.startswith(".."):
-    exists="yes" if (ROOT/target).exists() else "no"
+    exists="yes" if ((ROOT/target).exists() or (ROOT/target/"index.htm").exists() or (ROOT/target/"index.html").exists()) else "no"
     if exists=="no":missing.append([rel,href,label,target])
    links.append([rel,sha,href,label,"external" if external else ("local" if target else "fragment-or-empty"),target,exists])
   for src,alt,tag in x.media:
@@ -69,11 +69,11 @@ def main():
  def write(name,header,rows):
   with (OUT/name).open("w",newline="",encoding="utf-8-sig") as f:
    w=csv.writer(f);w.writerow(header);w.writerows(rows)
- write("page-catalogue.csv",["path","language","git_blob_sha","bytes","title","meta_description","headings","text_preview","link_count","media_count","frame_sources"],pages)
+ write("page-catalogue.csv",["path","language","detected_encoding","git_blob_sha","bytes","title","meta_description","headings","text_preview","link_count","media_count","frame_sources"],pages)
  write("link-inventory.csv",["source_path","source_blob_sha","href","visible_label","link_type","resolved_path","target_exists"],links)
  write("media-relationships.csv",["source_path","source_blob_sha","src","alt_or_type","element","resolved_path","target_exists"],media)
  write("missing-local-targets.csv",["source_path","href","visible_label","resolved_path"],missing)
- summary=["# Generated HTML and Resource Index","","Generated from tracked HTML files. Original source files are read-only inputs.","","- HTML/HTM pages parsed: **%d**"%len(pages),"- Anchor references: **%d**"%len(links),"- Image/media references: **%d**"%len(media),"- Unresolved local link targets: **%d**"%len(missing),"","Outputs: page-catalogue.csv, link-inventory.csv, media-relationships.csv, missing-local-targets.csv.","","Structural extraction only; not semantic validation, factual verification, OCR, rights review or external URL availability.",""]
+ summary=["# Generated HTML and Resource Index","","Generated from tracked HTML files. Original source files are read-only inputs.","","- HTML/HTM pages parsed: **%d**"%len(pages),"- Anchor references: **%d**"%len(links),"- Image/media references: **%d**"%len(media),"- Unresolved local link targets: **%d**"%len(missing),"","Outputs: page-catalogue.csv, link-inventory.csv, media-relationships.csv, missing-local-targets.csv.","","Legacy character encodings are detected from HTML metadata where available; fallback decoders are attempted for older files.\n\nStructural extraction only; not semantic validation, factual verification, OCR, rights review or external URL availability.",""]
  (OUT/"README.md").write_text("\n".join(summary),encoding="utf-8")
  print("pages=%d links=%d media=%d missing_local=%d"%(len(pages),len(links),len(media),len(missing)))
 if __name__=="__main__":main()
