@@ -54,7 +54,7 @@ The exact path, Git mode, blob SHA, byte size, and extension for every file are 
 
 - [Selected English category navigation catalogue](category-catalogue.md)
 
-## Important boundaries
+## Generated structural indexes\n\nThe frame-aware extraction workflow produces the following datasets in `generated/`:\n\n- [Generated index overview](generated/README.md)\n- [Page catalogue — all 7,261 HTML/HTM pages](generated/page-catalogue.csv)\n- [Link inventory — 154,837 anchor references](generated/link-inventory.csv)\n- [Media relationships — 14,869 image/media references](generated/media-relationships.csv)\n- [Unresolved local targets — 7,359 references](generated/missing-local-targets.csv)\n\nThe extraction records source paths and Git blob SHAs. Unresolved local targets are leads for review, not automatically confirmed broken links.\n\n## Important boundaries
 
 - The recursive Git tree was not truncated; this is a complete inventory of tracked paths at the stated commit, not of all historical Git objects or the separate original archive.
 - File counts and paths do not establish semantic content, authorship, publication dates, or rights.
