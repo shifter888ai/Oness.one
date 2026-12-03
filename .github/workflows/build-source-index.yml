@@ -3,8 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - '.github/scripts/build-source-index.py'
-      - '.github/workflows/build-source-index.yml'
+      - 'indexes/REINDEX-REQUEST.md'
       - 'english/**'
       - 'chinese/**'
       - 'japanese/**'
